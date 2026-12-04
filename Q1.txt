@@ -1,0 +1,22 @@
+import java.util.*;
+public class Permissions {
+    static final int ENTER=1, LOCK=2, GUEST=4, FREEZE=8;
+    public static int grant(int current,int flag){return current|flag;}
+    public static int revoke(int current,int flag){return current&~flag;}
+    public static boolean has(int current,int flag){return (current&flag)==flag;}
+    public static int toggle(int current,int flag){return current^flag;}
+    public static String describe(int current){
+        StringJoiner s=new StringJoiner("|");
+        if(has(current,ENTER))s.add("ENTER");
+        if(has(current,LOCK))s.add("LOCK");
+        if(has(current,GUEST))s.add("GUEST");
+        if(has(current,FREEZE))s.add("FREEZE");
+        return s.toString();
+    }
+    public static void main(String[] args){
+        int p=0;
+        p=grant(p,ENTER);p=grant(p,GUEST);System.out.println(describe(p));
+        p=toggle(p,LOCK);System.out.println(describe(p));
+        p=revoke(p,ENTER);System.out.println(describe(p));
+    }
+}

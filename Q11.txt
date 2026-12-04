@@ -1,0 +1,19 @@
+class Calculator {
+    int add(int a,int b){System.out.println("two int");return a+b;}
+    double add(double a,double b){System.out.println("two double");return a+b;}
+    double add(int a,double b){System.out.println("int double");return a+b;}
+    int add(int a,int b,int c){System.out.println("three values");return a+b+c;}
+    int add(int... values){System.out.println("varargs");int s=0;for(int v:values)s+=v;return s;}
+    double area(double r){System.out.println("circle");return Math.PI*r*r;}
+    double area(double l,double w){System.out.println("rectangle");return l*w;}
+    double area(double b,double h,boolean triangle){System.out.println("triangle");return b*h/2;}
+    public static void main(String[] args){
+        Calculator c=new Calculator();
+        System.out.println(c.add(2,3));System.out.println(c.add(2.5,3.5));
+        System.out.println(c.add(2,3.5));System.out.println(c.add(1,2,3));
+        System.out.println(c.add(1,2,3,4));System.out.println(c.add());
+        System.out.println(c.add(5,10L));
+        System.out.println(c.add('a',1));
+        System.out.println(c.area(3));System.out.println(c.area(4,5));System.out.println(c.area(4,5,true));
+    }
+}

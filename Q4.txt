@@ -1,0 +1,16 @@
+public class BitTricks {
+    static void swap(int a,int b){a^=b;b^=a;a^=b;System.out.println("swap: "+a+", "+b);}
+    static boolean isPowerOfTwo(int n){return n>0&&(n&(n-1))==0;}
+    static int countSetBits(int n){int c=0;while(n!=0){n&=n-1;c++;}return c;}
+    static boolean isOdd(int n){return (n&1)!=0;}
+    static int multiplyBy8(int n){return n<<3;}
+    static int divideBy4(int n){return n>>2;}
+    public static void main(String[] args){
+        swap(12,7);
+        int[] values={1,2,3,8,15,-8};
+        for(int n:values)System.out.println(n+" power2="+isPowerOfTwo(n)+" bits="+countSetBits(n)+" odd="+isOdd(n)+" x8="+multiplyBy8(n)+" /4="+divideBy4(n));
+        int n=-16;
+        System.out.println(">> "+(n>>2));
+        System.out.println(">>> "+(n>>>2));
+    }
+}

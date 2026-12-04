@@ -1,0 +1,22 @@
+class Shape {}
+class Circle extends Shape {}
+class Square extends Shape {}
+class Renderer {
+    void draw(Shape s){System.out.println("draw Shape");}
+    void draw(Circle c){System.out.println("draw Circle");}
+    void draw(Square s){System.out.println("draw Square");}
+}
+class DynamicShape {void draw(){System.out.println("Dynamic Shape");}}
+class DynamicCircle extends DynamicShape {@Override void draw(){System.out.println("Dynamic Circle");}}
+class DynamicSquare extends DynamicShape {@Override void draw(){System.out.println("Dynamic Square");}}
+public class OverloadingInheritance {
+    public static void main(String[] args){
+        Renderer r=new Renderer();
+        Shape s1=new Circle(),s2=new Square();
+        System.out.println("Overloading");
+        r.draw(s1);r.draw(s2);r.draw(new Circle());
+        DynamicShape d1=new DynamicCircle(),d2=new DynamicSquare();
+        System.out.println("Overriding");
+        d1.draw();d2.draw();
+    }
+}

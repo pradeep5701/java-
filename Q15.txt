@@ -1,0 +1,32 @@
+import java.math.*;
+class Vehicle {
+    String plate,type,ownerName;
+    Vehicle(String plate){this(plate,"CAR","Unknown");}
+    Vehicle(String plate,String type){this(plate,type,"Unknown");}
+    Vehicle(String plate,String type,String ownerName){this.plate=plate;this.type=type;this.ownerName=ownerName;}
+    Vehicle(Vehicle v){this(v.plate,v.type,v.ownerName);}
+}
+class ParkingTicket {
+    static final int VALET=1,COVERED=2,EV_CHARGING=4;
+    static long round(long numerator,long denominator){return (numerator+denominator/2)/denominator;}
+    static long rate(Vehicle v){return v.type.equalsIgnoreCase("BIKE")?500:v.type.equalsIgnoreCase("TRUCK")?2000:1000;}
+    static long calculateFee(Vehicle v,int hours){return calculateFee(v,(long)hours*60);}
+    static long calculateFee(Vehicle v,long minutes){
+        long base=round(rate(v)*Math.max(0,minutes),60);
+        return base;
+    }
+    static long calculateFee(Vehicle v,long entry,long exit){return calculateFee(v,Math.max(0,exit-entry)/60000);}
+    static long calculateFee(Vehicle v,long minutes,String code){
+        long fee=calculateFee(v,minutes);
+        return "SAVE10".equals(code)?round(fee*90,100):fee;
+    }
+    static long extras(int flags){
+        return ((flags&VALET)!=0?300:0)+((flags&COVERED)!=0?200:0)+((flags&EV_CHARGING)!=0?400:0);
+    }
+    public static void main(String[] args){
+        Vehicle[] v={new Vehicle("TN01","CAR","A"),new Vehicle("TN02","BIKE"),new Vehicle("TN03","TRUCK"),new Vehicle("TN04","EV","B"),new Vehicle("TN05")};
+        for(int i=0;i<v.length;i++)System.out.println(v[i].plate+" Rs. "+calculateFee(v[i],new long[]{30,60,90,120,150}[i]));
+        System.out.println("Discount Rs. "+calculateFee(v[0],180,"SAVE10"));
+        System.out.println("Extras Rs. "+extras(VALET|COVERED));
+    }
+}

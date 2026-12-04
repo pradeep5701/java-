@@ -1,0 +1,15 @@
+import java.util.*;
+public class TemperatureGradeProcessor {
+    static double average(int a,int b,int c,double x,double y,double z){return (a*x+b*y+c*z)/(x+y+z);}
+    static String grade(double v){return v>=90?"A":v>=75?"B":v>=60?"C":"F";}
+    static boolean pass(double avg,int a,int b,int c){return avg>=40&&((a>=35&&b>=35)||(a>=35&&c>=35)||(b>=35&&c>=35));}
+    public static void main(String[] args){
+        int[][] marks={{95,92,90},{80,75,70},{50,30,45},{20,80,80}};
+        double[] w={1,1,1};
+        for(int k=0;k<marks.length;k++){
+            int a=marks[k][0],b=marks[k][1],c=marks[k][2];
+            double avg=average(a,b,c,w[0],w[1],w[2]);
+            System.out.println("Student "+(k+1)+" Average="+avg+" Grade="+grade(avg)+" Pass="+pass(avg,a,b,c));
+        }
+    }
+}

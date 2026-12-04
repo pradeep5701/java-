@@ -1,0 +1,19 @@
+class Printer {
+    void print(int v){System.out.println("int "+v);}
+    void print(long v){System.out.println("long "+v);}
+    void print(double v){System.out.println("double "+v);}
+    void print(char v){System.out.println("char "+v);}
+    void print(String v){System.out.println("String "+v);}
+    void print(int[] v){System.out.println("int[] "+java.util.Arrays.toString(v));}
+    void print(Object v){System.out.println("Object "+v);}
+    void print(String... v){System.out.println("String... "+java.util.Arrays.toString(v));}
+    public static void main(String[] args){
+        Printer p=new Printer();
+        short s=2;byte b=3;float f=4.5f;
+        p.print(s);p.print(b);p.print(f);
+        Integer i=10;Character c='Z';p.print(i);p.print(c);
+        p.print((String)null);
+        p.print("a","b");
+        p.print(new String[]{"a","b"});
+    }
+}

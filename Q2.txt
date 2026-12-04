@@ -1,0 +1,27 @@
+import java.math.*;
+public class Billing {
+    public static long toPaise(String rupees){
+        BigDecimal v=new BigDecimal(rupees).movePointRight(2);
+        return v.setScale(0,RoundingMode.UNNECESSARY).longValueExact();
+    }
+    public static long applyDiscount(long paise,int percent){
+        if(percent<0||percent>100)throw new IllegalArgumentException("Invalid discount");
+        return BigInteger.valueOf(paise).multiply(BigInteger.valueOf(100L-percent))
+            .add(BigInteger.valueOf(50)).divide(BigInteger.valueOf(100)).longValueExact();
+    }
+    public static long addGst(long paise,int rate){
+        if(rate<0)throw new IllegalArgumentException("Invalid GST");
+        return BigInteger.valueOf(paise).multiply(BigInteger.valueOf(100L+rate))
+            .add(BigInteger.valueOf(50)).divide(BigInteger.valueOf(100)).longValueExact();
+    }
+    public static String format(long paise){
+        return "Rs. "+BigDecimal.valueOf(paise,2).setScale(2).toPlainString();
+    }
+    public static void main(String[] args){
+        long a=toPaise("0.10"),b=toPaise("0.20");
+        System.out.println(format(a+b));
+        long total=toPaise("199.99")+toPaise("250.50")+toPaise("100.00");
+        long discounted=applyDiscount(total,12);
+        System.out.println(format(addGst(discounted,18)));
+    }
+}

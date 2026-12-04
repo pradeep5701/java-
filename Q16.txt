@@ -1,0 +1,35 @@
+class Book {
+    String title,author;
+    boolean referenceOnly;
+    Book(String title){this(title,"Unknown",false);}
+    Book(String title,String author){this(title,author,false);}
+    Book(String title,String author,boolean referenceOnly){this.title=title;this.author=author;this.referenceOnly=referenceOnly;}
+}
+class Member {
+    String name;
+    Member(String name){this.name=name;}
+    void borrow(Book b){borrow(b,14);}
+    void borrow(Book b,int days){
+        if(b.referenceOnly)System.out.println(b.title+" cannot be borrowed");
+        else System.out.println(name+" borrowed "+b.title+" for "+days+" days");
+    }
+    void borrow(Book... books){for(Book b:books)borrow(b);}
+    long calculateFine(int days){return Math.max(0,days-14)*200L;}
+    long calculateFine(long milliseconds){return calculateFine((int)(milliseconds/86400000L));}
+    long calculateFine(int days,boolean isPremiumMember){
+        long fine=calculateFine(days);
+        return isPremiumMember?fine/2:fine;
+    }
+    String format(long paise){return "Rs. "+(paise/100)+"."+(paise%100<10?"0":"")+(paise%100);}
+    public static void main(String[] args){
+        Member m=new Member("Nila");
+        Book b1=new Book("Java","James"),b2=new Book("Networks"),b3=new Book("Reference","Staff",true);
+        m.borrow(b1);
+        m.borrow(b2,20);
+        m.borrow(b1,b2,b3);
+        long millis=20L*86400000L;
+        System.out.println(format(m.calculateFine(20)));
+        System.out.println(format(m.calculateFine(millis)));
+        System.out.println(format(m.calculateFine(20,true)));
+    }
+}

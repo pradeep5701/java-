@@ -1,0 +1,16 @@
+public class TypePromotionLab {
+    static void type(byte x){System.out.println("byte");}
+    static void type(short x){System.out.println("short");}
+    static void type(char x){System.out.println("char");}
+    static void type(int x){System.out.println("int");}
+    static void type(long x){System.out.println("long");}
+    static void type(float x){System.out.println("float");}
+    static void type(double x){System.out.println("double");}
+    public static void main(String[] args){
+        byte a=10,b=20;Object e1=a+b;System.out.print("byte+byte result: ");type(a+b);System.out.println(e1);
+        char c='A';Object e2=c+1;System.out.print("char+int result: ");type(c+1);System.out.println(e2);
+        int x=5;x*=2.5;System.out.println("compound assignment: "+x);
+        int i=7,j=2;System.out.println("integer division: "+(i/j));System.out.println("floating division: "+((double)i/j));
+        int large=16777217;float f=large;System.out.println("int: "+large+" float: "+f);
+    }
+}

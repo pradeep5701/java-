@@ -1,0 +1,23 @@
+import java.util.*;
+final class Booking {
+    private final String guestName;
+    private final int roomNumber;
+    private final String[] services;
+    Booking(String guestName,int roomNumber,String[] services){
+        this.guestName=guestName;this.roomNumber=roomNumber;
+        this.services=services==null?new String[0]:services.clone();
+    }
+    Booking(Booking b){this(b.guestName,b.roomNumber,b.services);}
+    String getGuestName(){return guestName;}
+    int getRoomNumber(){return roomNumber;}
+    String[] getServices(){return services.clone();}
+    public String toString(){return guestName+" "+roomNumber+" "+Arrays.toString(services);}
+    public static void main(String[] args){
+        String[] original={"Spa","Breakfast"};
+        Booking b=new Booking("Kavin",205,original);
+        original[0]="Changed";
+        String[] returned=b.getServices();returned[1]="Changed";
+        Booking copy=new Booking(b);
+        System.out.println(b);System.out.println(copy);
+    }
+}

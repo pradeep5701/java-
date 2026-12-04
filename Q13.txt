@@ -1,0 +1,27 @@
+import java.util.*;
+class Account {
+    String name;
+    double balance;
+    List<String> log=new ArrayList<>();
+    Account(String name,double balance){this.name=name;this.balance=balance;}
+    void transfer(double amount,Account to){transfer(amount,to,"Transfer",false);}
+    void transfer(double amount,Account to,String remark){transfer(amount,to,remark,false);}
+    void transfer(double amount,Account to,boolean notifyBySms){transfer(amount,to,"Transfer",notifyBySms);}
+    void transfer(Account to,double amount){transfer(amount,to,"Transfer",false);}
+    private void transfer(double amount,Account to,String remark,boolean notify){
+        if(amount<=0||balance<amount)throw new IllegalArgumentException("Invalid amount or insufficient balance");
+        balance-=amount;to.balance+=amount;
+        String message=name+" transferred "+amount+" to "+to.name+" ("+remark+")";
+        log.add(message);to.log.add(message);
+        if(notify)log.add("SMS notification requested");
+    }
+    public static void main(String[] args){
+        Account a=new Account("A",1000),b=new Account("B",500);
+        a.transfer(100,b);
+        a.transfer(50,b,"Fees");
+        b.transfer(25,a,true);
+        a.transfer(b,10);
+        System.out.println(a.balance+" "+b.balance);
+        for(String s:a.log)System.out.println(s);
+    }
+}

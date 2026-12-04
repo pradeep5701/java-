@@ -1,0 +1,29 @@
+class Vehicle {
+    static {System.out.println("Vehicle static block");}
+    {System.out.println("Vehicle instance block");}
+    Vehicle(String type){System.out.println("Vehicle constructor "+type);describe();}
+    void describe(){System.out.println("Vehicle describe");}
+}
+class Car extends Vehicle {
+    static {System.out.println("Car static block");}
+    int wheels=4;
+    {System.out.println("Car instance block wheels="+wheels);}
+    Car(){this(4);}
+    Car(int count){super("Generic");wheels=count;System.out.println("Car constructor wheels="+wheels);}
+    @Override void describe(){System.out.println("Car describe wheels="+wheels);}
+}
+class SafeVehicle {
+    SafeVehicle(){System.out.println("SafeVehicle constructor");}
+    final void initialize(){}
+}
+class SafeCar extends SafeVehicle {
+    int wheels=4;
+    SafeCar(){super();describe();}
+    void describe(){System.out.println("SafeCar wheels="+wheels);}
+}
+public class InitializationOrderTracer {
+    public static void main(String[] args){
+        new Car();new Car();
+        new SafeCar();
+    }
+}
